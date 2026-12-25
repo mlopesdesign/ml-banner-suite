@@ -18,6 +18,7 @@ if ($license['active'] && ! $is_lifetime && $license['expires_label']) {
 $days_value = ($license['active'] && null !== $days_left && $license['expires_label']) ? (string) (int) $days_left : '—';
 ?>
 <div class="wrap mlbs-wrap">
+    <?php MLBS_Helpers::render_brand(); ?>
     <div class="mlbs-shell-header">
         <div>
             <div class="mlbs-eyebrow"><?php echo esc_html__('Painel profissional', MLBS_TEXT_DOMAIN); ?></div>

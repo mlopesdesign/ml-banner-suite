@@ -5,6 +5,7 @@ if (! defined('ABSPATH')) {
 $alignment_options = MLBS_Helpers::get_alignment_options();
 ?>
 <div class="wrap mlbs-wrap">
+    <?php MLBS_Helpers::render_brand(); ?>
     <div class="mlbs-shell-header">
         <div>
             <div class="mlbs-eyebrow"><?php echo esc_html__('Parâmetros do produto', MLBS_TEXT_DOMAIN); ?></div>
@@ -27,7 +28,7 @@ $alignment_options = MLBS_Helpers::get_alignment_options();
                 <div><span><?php echo esc_html__('Clones', MLBS_TEXT_DOMAIN); ?></span><strong><?php echo esc_html($settings['default_clone_status']); ?></strong></div>
                 <div><span><?php echo esc_html__('Desinstalação limpa', MLBS_TEXT_DOMAIN); ?></span><strong><?php echo esc_html(MLBS_Helpers::yes_no((bool) $settings['remove_data_on_uninstall'])); ?></strong></div>
             </div>
-            <p class="mlbs-muted"><?php echo esc_html__('Ao desinstalar o plugin, os banners e os grupos não são apagados. Só são apagados se a opção "Desinstalação limpa" estiver ligada.', MLBS_TEXT_DOMAIN); ?></p>
+            <p class="mlbs-muted"><?php echo esc_html__('Ao desinstalar o plugin, os banners e os grupos não são apagados. A opção "Desinstalação limpa" apaga só as estatísticas e as configurações.', MLBS_TEXT_DOMAIN); ?></p>
         </section>
 
         <section class="mlbs-premium-card">

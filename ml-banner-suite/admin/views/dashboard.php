@@ -4,6 +4,7 @@ if (! defined('ABSPATH')) {
 }
 ?>
 <div class="wrap mlbs-wrap">
+    <?php MLBS_Helpers::render_brand(); ?>
     <div class="mlbs-shell-header">
         <div>
             <div class="mlbs-eyebrow"><?php echo esc_html__('Painel profissional', MLBS_TEXT_DOMAIN); ?></div>

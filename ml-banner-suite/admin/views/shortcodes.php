@@ -5,6 +5,7 @@ if (! defined('ABSPATH')) {
 $groups = get_terms(array('taxonomy' => 'mlbs_group', 'hide_empty' => false));
 ?>
 <div class="wrap mlbs-wrap">
+    <?php MLBS_Helpers::render_brand(); ?>
     <div class="mlbs-shell-header">
         <div>
             <div class="mlbs-eyebrow"><?php echo esc_html__('Entrega para Nicepage e WordPress', MLBS_TEXT_DOMAIN); ?></div>

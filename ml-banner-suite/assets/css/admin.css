@@ -291,3 +291,21 @@ body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboar
 .mlbs-wrap .mlbs-navbar a.mlbs-add-banner,.mlbs-native-shell .mlbs-navbar a.mlbs-add-banner{background:#E8711A!important;border-color:#E8711A!important;color:#1F1F1F!important;box-shadow:none!important}
 .mlbs-wrap .mlbs-navbar a.mlbs-add-banner:hover,.mlbs-native-shell .mlbs-navbar a.mlbs-add-banner:hover,.mlbs-wrap .mlbs-navbar a.mlbs-add-banner:focus,.mlbs-native-shell .mlbs-navbar a.mlbs-add-banner:focus{background:#2D2D2D!important;border-color:#E8711A!important;color:#FFFFFF!important}
 .mlbs-navbar a.mlbs-add-banner .dashicons{color:inherit!important}
+/* 3.3.0 ajustes vistos no site de teste */
+.mlbs-brand{display:flex;align-items:center;gap:17px;padding:14px 0 16px;border-bottom:1px solid #3A3A3A;margin:0 0 18px}
+.mlbs-brand img{display:block;width:52px;height:52px;object-fit:contain;flex:0 0 52px}
+.mlbs-brand-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mlbs-brand-name{font-family:Inter,-apple-system,"Segoe UI",sans-serif;font-size:22px;line-height:24px;font-weight:800;color:#FFFFFF}
+.mlbs-brand-sub{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;line-height:15px;color:#B0B0B0}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content :is(div,section,a,span,button,input,select,textarea,table,code,.mlbs-shell-header,.mlbs-tab,.mlbs-add-banner,.mlbs-badge,.mlbs-btn,.mlbs-pill){border-radius:3px!important}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group) #wpbody-content .row-actions :is(a,.button-link,button){color:#E8711A!important}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group) #wpbody-content .row-actions .trash a{color:#B0B0B0!important}
+body.post-type-mlbs_banner.edit-php #posts-filter{overflow-x:auto}
+body.post-type-mlbs_banner.edit-php #posts-filter .wp-list-table{table-layout:auto}
+body.post-type-mlbs_banner.edit-php #posts-filter .wp-list-table :is(th,td){white-space:nowrap;word-break:normal;overflow-wrap:normal}
+body.post-type-mlbs_banner.edit-php #posts-filter .wp-list-table td.column-title{white-space:normal;min-width:180px}
+body.post-type-mlbs_banner.edit-php #posts-filter{clear:both;width:100%;scrollbar-color:#3A3A3A #1F1F1F}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]),
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) :is(#wpwrap,#wpfooter){background:#1F1F1F}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpfooter a{color:#E8711A}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content [class*="mlbs-"]{border-radius:3px!important}

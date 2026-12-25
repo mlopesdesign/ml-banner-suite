@@ -106,6 +106,7 @@ $label_every = (int) max(1, ceil($n / 12));
 $has_data = ($totals['impression'] + $totals['click']) > 0;
 ?>
 <div class="wrap mlbs-wrap mlbs-stats-wrap">
+    <?php MLBS_Helpers::render_brand(); ?>
     <div class="mlbs-shell-header">
         <div>
             <div class="mlbs-eyebrow"><?php echo esc_html__('Medição e desempenho', MLBS_TEXT_DOMAIN); ?></div>

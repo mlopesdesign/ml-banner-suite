@@ -140,6 +140,7 @@ class MLBS_Assets
 
         echo '<div class="notice notice-info mlbs-native-shell-notice">';
         echo '<div class="mlbs-native-shell">';
+        MLBS_Helpers::render_brand();
         echo '<div class="mlbs-shell-header">';
         echo '<div>';
         echo '<div class="mlbs-eyebrow">' . esc_html__('Painel profissional', MLBS_TEXT_DOMAIN) . '</div>';

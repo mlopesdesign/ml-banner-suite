@@ -22,6 +22,14 @@ class MLBS_Helpers
      * Antes cada tela tinha a sua cópia (ordem e aba AdSense diferentes) e as telas
      * nativas do WP herdavam o link azul sublinhado do core.
      */
+    public static function render_brand()
+    {
+        echo '<div class="mlbs-brand">';
+        echo '<img src="' . esc_url(MLBS_PLUGIN_URL . 'assets/images/logo-ml.svg') . '" alt="ML Lopes Design" width="52" height="52">';
+        echo '<div class="mlbs-brand-text"><span class="mlbs-brand-name">' . esc_html__('ML Banner Suite', MLBS_TEXT_DOMAIN) . '</span><span class="mlbs-brand-sub">' . esc_html__('Gestão de banners', MLBS_TEXT_DOMAIN) . '</span></div>';
+        echo '</div>';
+    }
+
     public static function render_admin_nav($current = '')
     {
         $items = array(
@@ -38,10 +46,6 @@ class MLBS_Helpers
         $items['license']  = array(self::admin_url('mlbs-license'), __('Licença e Planos', MLBS_TEXT_DOMAIN));
 
         echo '<div class="mlbs-navbar">';
-        echo '<div class="mlbs-brand">';
-        echo '<img src="' . esc_url(MLBS_PLUGIN_URL . 'assets/images/logo-ml.svg') . '" alt="ML Lopes Design" width="52" height="52">';
-        echo '<div class="mlbs-brand-text"><span class="mlbs-brand-name">' . esc_html__('ML Banner Suite', MLBS_TEXT_DOMAIN) . '</span><span class="mlbs-brand-sub">' . esc_html__('Gestão de banners', MLBS_TEXT_DOMAIN) . '</span></div>';
-        echo '</div>';
         echo '<nav class="mlbs-tabs" aria-label="ML Banner Suite">';
         foreach ($items as $key => $item) {
             $active = $key === $current ? ' is-active' : '';

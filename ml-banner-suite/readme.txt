@@ -2,8 +2,8 @@
 Contributors: mlopesdesign
 Tags: banner, banners, advertising, adsense, shortcode, carousel, slider
 Requires at least: 6.0
-Tested up to: 6.8
-Requires PHP: 7.4
+Tested up to: 7.0
+Requires PHP: 8.1
 Stable tag: 3.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -34,7 +34,7 @@ This base package includes:
 == Changelog ==
 
 = 3.3.0 =
-* Corrigido: a contagem pública tinha limite por visitante e por IP. Agora cada visitante conta cada banner uma vez a cada 10 minutos (clique: uma vez a cada 10 segundos), com teto por IP por minuto. Os números continuam valendo para o anunciante.
+* Corrigido: a contagem pública agora tem limite por visitante e por IP (melhorias de segurança). Cada visitante conta cada banner uma vez a cada 10 minutos (clique: uma vez a cada 10 segundos), com teto por IP por minuto. Os números continuam valendo para o anunciante.
 * Corrigido: a soma de impressões e cliques é feita direto no banco, então dois cliques ao mesmo tempo contam os dois.
 * Melhoria: motor de atualização e de licença únicos (ML Comum), sem biblioteca de terceiros.
 * Melhoria: ícones do plugin no padrão da marca, nas cores oficiais.
