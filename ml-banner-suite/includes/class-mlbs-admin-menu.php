@@ -59,6 +59,10 @@ class MLBS_Admin_Menu
         $links[] = sprintf('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url(MLBS_WEBSITE_URL), esc_html__('Site oficial', MLBS_TEXT_DOMAIN));
         $links[] = sprintf('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url(MLBS_PURCHASE_URL), esc_html__('Assinar / Comprar', MLBS_TEXT_DOMAIN));
 
+        if (current_user_can('update_plugins')) {
+            $links[] = sprintf('<a href="%s">%s</a>', esc_url(self_admin_url('update-core.php?force-check=1')), esc_html__('Verificar atualização', MLBS_TEXT_DOMAIN));
+        }
+
         return $links;
     }
 
