@@ -22,7 +22,6 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-require_once __DIR__ . '/class-ml-license-client.php';
 
 class MLBS_License_Manager
 {
@@ -35,7 +34,7 @@ class MLBS_License_Manager
     const GROUP_TAX   = 'mlbs_group';
     const CAT_TAX     = 'mlbs_category';
 
-    /** @var ML_License_Client_V2|null */
+    /** @var ML_Comum_Licenca|null */
     private static $client = null;
 
     /** @var bool|null Resultado guardado durante a requisição (zera quando a licença muda). */
@@ -54,7 +53,7 @@ class MLBS_License_Manager
     public static function client()
     {
         if (null === self::$client) {
-            self::$client = new ML_License_Client_V2(array(
+            self::$client = new ML_Comum_Licenca(array(
                 'api_base'   => self::API_BASE,
                 'product'    => self::PRODUCT_ID,
                 'public_key' => self::PUBLIC_KEY,

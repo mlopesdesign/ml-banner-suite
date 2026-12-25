@@ -3,13 +3,13 @@
  * Plugin Name:       ML Banner Suite
  * Plugin URI:        https://tools.mlopesdesign.com.br
  * Description:       Gestão profissional de banners e integração isolada com Google AdSense, com grupos, shortcodes, estatísticas e atualização pelo GitHub.
- * Version:           3.2.0
+ * Version:           3.3.0
  * Author:            Marcio Lopes
  * Author URI:        https://mlopesdesign.com.br
  * Text Domain:       ml-banner-suite
  * Domain Path:       /languages
  * Requires at least: 6.0
- * Requires PHP:      7.4
+ * Requires PHP:      8.1
  * Update URI:        https://github.com/mlopesdesign/ml-banner-suite-releases
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,7 @@ if (! defined('ABSPATH')) {
 }
 
 if (! defined('MLBS_VERSION')) {
-    define('MLBS_VERSION', '3.2.0');
+    define('MLBS_VERSION', '3.3.0');
 }
 
 if (! defined('MLBS_PLUGIN_FILE')) {
@@ -49,19 +49,11 @@ if (! defined('MLBS_WEBSITE_URL')) {
     define('MLBS_WEBSITE_URL', 'https://tools.mlopesdesign.com.br');
 }
 
-if (! defined('MLBS_GITHUB_REPO_URL')) {
-    // Repositorio PUBLICO so com os ZIPs; o codigo-fonte sera privado (PUC sem token recebe 404 em repo privado).
-    define('MLBS_GITHUB_REPO_URL', 'https://github.com/mlopesdesign/ml-banner-suite-releases');
-}
-
-if (! defined('MLBS_GITHUB_REPO_BRANCH')) {
-    define('MLBS_GITHUB_REPO_BRANCH', 'main');
-}
-
 if (! defined('MLBS_PURCHASE_URL')) {
     define('MLBS_PURCHASE_URL', 'https://tools.mlopesdesign.com.br');
 }
 
+require_once MLBS_PLUGIN_DIR . 'includes/ml-comum/carregar.php';
 require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-loader.php';
 require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-i18n.php';
 require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-activator.php';
@@ -79,7 +71,9 @@ require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-shortcodes.php';
 require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-stats.php';
 require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-license-manager.php';
 MLBS_License_Manager::boot();
-require_once MLBS_PLUGIN_DIR . 'includes/class-mlbs-plugin-updater.php';
+
+// Atualizador unico dos plugins ML (GitHub, release com o ZIP). Mesmo motor de todos os plugins.
+new ML_Comum_Atualizador(__FILE__);
 require_once MLBS_PLUGIN_DIR . 'modules/adsense/class-mlbs-adsense-module.php';
 
 register_activation_hook(__FILE__, array('MLBS_Activator', 'activate'));
@@ -89,26 +83,18 @@ final class ML_Banner_Suite
 {
     private $loader;
     private $settings;
-    private $plugin_updater;
     private $adsense_module;
 
     public function __construct()
     {
         $this->loader         = new MLBS_Loader();
         $this->settings       = new MLBS_Settings();
-        $this->plugin_updater = new MLBS_Plugin_Updater(
-            MLBS_PLUGIN_FILE,
-            'ml-banner-suite',
-            MLBS_GITHUB_REPO_URL,
-            MLBS_GITHUB_REPO_BRANCH
-        );
         $this->adsense_module = new MLBS_AdSense_Module();
 
         $this->set_locale();
         $this->define_core_hooks();
         $this->define_admin_hooks();
         $this->adsense_module->register_hooks();
-        $this->plugin_updater->bootstrap();
     }
 
     private function set_locale()

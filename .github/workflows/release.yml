@@ -19,7 +19,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4'
+          php-version: '8.1'
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -29,13 +29,11 @@ jobs:
       - name: PHP syntax check
         run: |
           find ml-banner-suite -type f -name '*.php' \
-            -not -path '*/lib/plugin-update-checker/*' \
             -print0 | xargs -0 -n1 php -l
 
       - name: JS syntax check
         run: |
           find ml-banner-suite -type f -name '*.js' \
-            -not -path '*/lib/plugin-update-checker/*' \
             -print0 | xargs -0 -n1 node --check
 
       - name: Detect version from header
@@ -54,7 +52,15 @@ jobs:
           [ "$TAG" = "${{ steps.version.outputs.version }}" ] && [ "$TAG" = "$CONST" ] && [ "$TAG" = "$STABLE" ] || { echo "Versoes divergentes"; exit 1; }
 
       - name: Package ZIP
-        run: bash scripts/package.sh
+        run: |
+          set -e
+          V="${{ steps.version.outputs.version }}"
+          rm -rf build && mkdir -p build
+          cp -R ml-banner-suite build/ml-banner-suite
+          (cd build && zip -rq "ml-banner-suite-v$V.zip" ml-banner-suite -x "*/.DS_Store" -x "*/__MACOSX/*")
+          mv "build/ml-banner-suite-v$V.zip" .
+          unzip -Z1 "ml-banner-suite-v$V.zip" | grep -qx "ml-banner-suite/ml-banner-suite.php"
+          unzip -Z1 "ml-banner-suite-v$V.zip" | grep -qx "ml-banner-suite/includes/ml-comum/atualizador.php"
 
       - name: Upload ZIP asset to release
         uses: softprops/action-gh-release@v2

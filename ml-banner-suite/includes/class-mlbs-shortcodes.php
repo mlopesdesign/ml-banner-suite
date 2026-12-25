@@ -284,13 +284,85 @@ class MLBS_Shortcodes
     }
 
     /**
-     * Impressão: contador público. Sem exigir nonce (3.2.0) — em página com cache o nonce
-     * vencia e todas as impressões daquela página se perdiam. Só conta banner que pode ser
-     * exibido, no máximo 50 por chamada, e ignora robôs.
+     * Visitante anônimo: um cookie próprio do plugin (só um código aleatório, nada pessoal).
+     * Sem cookie, o limite cai no teto por IP, que é alto para não barrar quem divide internet.
+     */
+    private static function visitor_id()
+    {
+        if (isset($_COOKIE['mlbs_vid']) && preg_match('/^[a-f0-9]{16}$/', (string) $_COOKIE['mlbs_vid'])) {
+            return (string) $_COOKIE['mlbs_vid'];
+        }
+
+        $vid = bin2hex(random_bytes(8));
+        if (! headers_sent()) {
+            setcookie('mlbs_vid', $vid, array(
+                'expires'  => time() + YEAR_IN_SECONDS,
+                'path'     => COOKIEPATH ? COOKIEPATH : '/',
+                'secure'   => is_ssl(),
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ));
+        }
+        $_COOKIE['mlbs_vid'] = $vid;
+
+        return $vid;
+    }
+
+    /** Teto por IP por minuto: barra martelada, não visitante. Retorna false quando passou do teto. */
+    private static function ip_within_limit($tipo, $maximo)
+    {
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+        if ($ip === '') {
+            return true;
+        }
+
+        $chave = 'mlbs_rl_' . $tipo . '_' . md5($ip . '|' . gmdate('YmdHi'));
+        $usado = (int) get_transient($chave);
+        if ($usado >= $maximo) {
+            return false;
+        }
+        set_transient($chave, $usado + 1, 2 * MINUTE_IN_SECONDS);
+
+        return true;
+    }
+
+    /** Marca a chave por $segundos. Retorna false se ela já estava marcada (conta só uma vez). */
+    private static function allow_once($chave, $segundos)
+    {
+        if (get_transient($chave)) {
+            return false;
+        }
+        set_transient($chave, 1, $segundos);
+
+        return true;
+    }
+
+    /** Soma 1 direto no banco: dois cliques ao mesmo tempo viram dois (antes lia, somava e gravava). */
+    private static function bump_meta($post_id, $key)
+    {
+        global $wpdb;
+
+        $sql = "UPDATE {$wpdb->postmeta} SET meta_value = CAST(meta_value AS UNSIGNED) + 1 WHERE post_id = %d AND meta_key = %s";
+        $linhas = $wpdb->query($wpdb->prepare($sql, $post_id, $key));
+        if (! $linhas && ! add_post_meta($post_id, $key, 1, true)) {
+            $wpdb->query($wpdb->prepare($sql, $post_id, $key));
+        }
+        wp_cache_delete($post_id, 'post_meta');
+    }
+
+    /**
+     * Impressão: contador público, sem nonce (página com cache não perde contagem). Cada
+     * visitante conta cada banner uma vez a cada 10 minutos; robô é ignorado; teto de 300
+     * chamadas por IP por minuto; no máximo 50 banners por chamada.
      */
     public function ajax_track_impression()
     {
         if ((int) $this->settings->get('track_impressions', 1) !== 1 || self::is_bot_request()) {
+            wp_send_json_success(array('tracked' => 0));
+        }
+
+        $vid = self::visitor_id();
+        if (! self::ip_within_limit('imp', 300)) {
             wp_send_json_success(array('tracked' => 0));
         }
 
@@ -302,9 +374,11 @@ class MLBS_Shortcodes
             if (! $banner_id || get_post_type($banner_id) !== MLBS_Post_Types::POST_TYPE || ! $this->can_render_banner($banner_id)) {
                 continue;
             }
+            if (! self::allow_once('mlbs_imp_' . md5($vid . '|' . $banner_id), 10 * MINUTE_IN_SECONDS)) {
+                continue;
+            }
 
-            $current = (int) get_post_meta($banner_id, '_mlbs_impressions', true);
-            update_post_meta($banner_id, '_mlbs_impressions', $current + 1);
+            self::bump_meta($banner_id, '_mlbs_impressions');
             MLBS_Database::increment_event($banner_id, 'impression', 1);
             $tracked++;
         }
@@ -314,8 +388,8 @@ class MLBS_Shortcodes
 
     /**
      * Clique: conta e redireciona para o destino CADASTRADO no banner (nunca para um endereço
-     * vindo da URL — sem redirecionamento aberto). Links antigos já em cache (com redirect e
-     * nonce) continuam funcionando: o nonce não é mais exigido e o destino é sempre o cadastrado.
+     * vindo da URL). Mesmo visitante conta o mesmo banner uma vez a cada 10 segundos (clique
+     * duplo). Teto de 120 cliques por IP por minuto.
      */
     public function handle_banner_click()
     {
@@ -332,9 +406,11 @@ class MLBS_Shortcodes
         }
 
         if ((int) $this->settings->get('track_clicks', 1) === 1 && ! self::is_bot_request()) {
-            $current = (int) get_post_meta($banner_id, '_mlbs_clicks', true);
-            update_post_meta($banner_id, '_mlbs_clicks', $current + 1);
-            MLBS_Database::increment_event($banner_id, 'click', 1);
+            $vid = self::visitor_id();
+            if (self::ip_within_limit('clk', 120) && self::allow_once('mlbs_clk_' . md5($vid . '|' . $banner_id), 10)) {
+                self::bump_meta($banner_id, '_mlbs_clicks');
+                MLBS_Database::increment_event($banner_id, 'click', 1);
+            }
         }
 
         nocache_headers();

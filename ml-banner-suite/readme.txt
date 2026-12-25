@@ -4,7 +4,7 @@ Tags: banner, banners, advertising, adsense, shortcode, carousel, slider
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.2.0
+Stable tag: 3.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,13 @@ This base package includes:
 3. Open **ML Banner Suite** in the admin sidebar.
 
 == Changelog ==
+
+= 3.3.0 =
+* Corrigido: a contagem pública tinha limite por visitante e por IP. Agora cada visitante conta cada banner uma vez a cada 10 minutos (clique: uma vez a cada 10 segundos), com teto por IP por minuto. Os números continuam valendo para o anunciante.
+* Corrigido: a soma de impressões e cliques é feita direto no banco, então dois cliques ao mesmo tempo contam os dois.
+* Melhoria: motor de atualização e de licença únicos (ML Comum), sem biblioteca de terceiros.
+* Melhoria: ícones do plugin no padrão da marca, nas cores oficiais.
+* Melhoria: as Configurações explicam que desinstalar não apaga os banners.
 
 = 3.2.0 =
 * Novo: tela Estatísticas completa — impressões, cliques e CTR do período (7, 30, 90 dias, 12 meses, tudo ou datas livres), comparação com o período anterior, gráfico por dia/semana/mês, ranking por banner (com miniatura, ordenável, total desde o início), totais por grupo, filtro por grupo e exportação CSV.
