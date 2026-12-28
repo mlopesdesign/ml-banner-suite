@@ -309,3 +309,8 @@ body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboar
 body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) :is(#wpwrap,#wpfooter){background:#1F1F1F}
 body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpfooter a{color:#E8711A}
 body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content [class*="mlbs-"]{border-radius:3px!important}
+/* 3.3.2 título do banner não fica branco no painel escuro */
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content #titlediv #title{background-color:#1F1F1F;color:#FFFFFF;caret-color:#FFFFFF;border-color:#3A3A3A}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content #titlediv #title:focus{border-color:#E8711A;box-shadow:0 0 0 1px #E8711A}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content #titlediv #title-prompt-text{color:#B0B0B0}
+body:is(.post-type-mlbs_banner,.taxonomy-mlbs_group,.toplevel_page_mlbs-dashboard,[class*="_page_mlbs-"]) #wpbody-content :is(input,select,textarea):is(:-webkit-autofill,:-webkit-autofill:hover,:-webkit-autofill:focus){-webkit-text-fill-color:#FFFFFF;-webkit-box-shadow:0 0 0 1000px #1F1F1F inset!important;caret-color:#FFFFFF}
