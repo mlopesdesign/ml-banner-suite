@@ -4,7 +4,7 @@ Tags: banner, banners, advertising, adsense, shortcode, carousel, slider
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,9 @@ This base package includes:
 3. Open **ML Banner Suite** in the admin sidebar.
 
 == Changelog ==
+
+= 3.3.3 =
+* Avisos na tela (toasts) legiveis: sucesso em verde, erro em vermelho, texto com contraste.
 
 = 3.3.2 =
 * Corrigido: campo de título branco no painel escuro.

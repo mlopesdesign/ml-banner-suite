@@ -3,3 +3,9 @@
 .mlbs-adsense-admin-wrap input[type=checkbox]:checked{background:#E8711A!important;border-color:#E8711A!important}
 .mlbs-adsense-admin-wrap input[type=checkbox]:checked::before{filter:brightness(0)}
 .mlbs-adsense-admin-wrap ::placeholder{color:#B0B0B0}
+
+/* Toasts legiveis: sucesso verde, erro vermelho, texto sempre com contraste. */
+html body .mlbs-adsense-toast:not(.is-error){background:#1E7B34!important;border-color:#1E7B34!important;color:#FFFFFF!important}
+html body .mlbs-adsense-toast:not(.is-error) *,html body .mlbs-adsense-toast:not(.is-error)::before,html body .mlbs-adsense-toast:not(.is-error) *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body .mlbs-adsense-toast.is-error{background:#B42318!important;border-color:#B42318!important;color:#FFFFFF!important}
+html body .mlbs-adsense-toast.is-error *,html body .mlbs-adsense-toast.is-error::before,html body .mlbs-adsense-toast.is-error *::before{color:#FFFFFF!important;fill:#FFFFFF!important}

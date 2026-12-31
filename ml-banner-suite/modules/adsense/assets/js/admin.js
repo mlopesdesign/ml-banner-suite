@@ -1,8 +1,8 @@
 (function($){
 'use strict';
 
-function showToast(message){
-  var $toast=$('<div class="mlbs-adsense-toast" role="status" />').text(message);
+function showToast(message,isError){
+  var $toast=$('<div class="mlbs-adsense-toast" role="status" />').text(message).toggleClass('is-error',!!isError);
   $('body').append($toast);
   window.setTimeout(function(){$toast.fadeOut(180,function(){$toast.remove();});},2600);
 }
@@ -80,11 +80,11 @@ $(function(){
   $(document).on('click','.mlbs-adsense-copy-shortcode',function(){
     var text=$(this).attr('data-shortcode')||'';
     if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){showToast(mlbsAdsenseAdmin.copySuccess);}).catch(function(){showToast(mlbsAdsenseAdmin.copyError);});
+      navigator.clipboard.writeText(text).then(function(){showToast(mlbsAdsenseAdmin.copySuccess);}).catch(function(){showToast(mlbsAdsenseAdmin.copyError,true);});
       return;
     }
     var $temp=$('<textarea />').val(text).css({position:'fixed',opacity:0}).appendTo('body').select();
-    try{document.execCommand('copy');showToast(mlbsAdsenseAdmin.copySuccess);}catch(e){showToast(mlbsAdsenseAdmin.copyError);}
+    try{document.execCommand('copy');showToast(mlbsAdsenseAdmin.copySuccess);}catch(e){showToast(mlbsAdsenseAdmin.copyError,true);}
     $temp.remove();
   });
 
